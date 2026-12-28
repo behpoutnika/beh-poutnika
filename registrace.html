@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 
-<html lang="cs"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#002255" name="theme-color"/><meta content="Běh poutníka – dvoudenní běžecký víkend na Jiráskových skalách (Bischofstein). V sobotu dětské běhy a hlavní závod, v neděli canicross." name="description"/><title>Registrace | Běh poutníka</title><link href="favicon.png" rel="icon" type="image/png"/><style>
+<html lang="cs"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><meta content="#002255" name="theme-color"/><meta content="Běh poutníka – běžecký putovní závod na Jiráskových skalách (Bischofstein). V sobotu dětské běhy, hlavní závod a FIT trasa." name="description"/><title>Registrace | Běh poutníka</title><link href="favicon.png" rel="icon" type="image/png"/><style>
 @import url('https://fonts.googleapis.com/css2?family=Exo+2:wght@400;500;600;700;800;900&display=swap');
 
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&display=swap');
@@ -417,7 +417,7 @@ footer .bp-footer-right > .bp-footer-social{
    return {valid:true,label,code:'deti-'+lo,meters,age};
   }
   if(!['hlavni','canicross'].includes(p.race))return {valid:false,label:'Vyberte závod.'};
-  if(age<18)return {valid:false,label:'Hlavní běh a canicross: pouze dospělé kategorie (ročník 2009 a starší).'};
+  if(age<18)return {valid:false,label:'Hlavní běh a FIT trasa: pouze dospělé kategorie (ročník 2009 a starší).'};
   let low,high;
   if(p.sex==='z'){[low,high]=age<=44?[18,44]:age<=54?[45,54]:[55,null]}
   else{[low,high]=age<=34?[18,34]:age<=44?[35,44]:age<=54?[45,54]:age<=64?[55,64]:[65,null]}
@@ -427,7 +427,7 @@ footer .bp-footer-right > .bp-footer-social{
  window.__bpCategoryFor=categoryFor;
  window.__bpGetTestParticipants=()=>[...container.children].map(c=>{const p={};for(const f of ['first','last','birth','sex','club','race'])p[f]=c.querySelector('[name='+f+']').value.trim();const cat=categoryFor(p);return {...p,category:cat.valid?cat.label:'',categoryCode:cat.valid?cat.code:'',distanceMeters:cat.meters||null}});
  window.__bpResetTestParticipants=()=>{container.replaceChildren();add();};
- const races=[['','Vyberte závod'],['deti','Sobota – dětské běhy'],['hlavni','Sobota – hlavní běh (cca 9,9 km)'],['canicross','Neděle – canicross']];
+ const races=[['','Vyberte závod'],['deti','Sobota – dětské běhy'],['hlavni','Sobota – hlavní běh (cca 9,9 km)'],['canicross','Sobota – FIT trasa']];
  function add(){const id=++nextId, card=document.createElement('div');card.className='reg-person';card.dataset.id=id;
  card.innerHTML=`<div class="reg-person-top"><h3>Závodník</h3><button type="button" class="reg-remove">Odebrat</button></div><div class="reg-grid"><label class="reg-field">Jméno<input name="first" autocomplete="off" placeholder="Jméno" maxlength="80"></label><label class="reg-field">Příjmení<input name="last" autocomplete="off" placeholder="Příjmení" maxlength="80"></label><label class="reg-field">Datum narození *<input name="birth" type="date" required aria-describedby="birth-error"><small class="birth-error" id="birth-error" role="alert" aria-live="polite"></small></label><label class="reg-field">Pohlaví pro kategorii<select name="sex"><option value="">Vyberte</option><option value="z">Žena / dívka</option><option value="m">Muž / chlapec</option></select></label><label class="reg-field full">Klub / oddíl / tým (nepovinné)<input name="club" autocomplete="organization" placeholder="Např. Běžecký klub Náchod" maxlength="120"></label><label class="reg-field full">Závod<select name="race">${races.map(([v,t])=>`<option value="${v}">${t}</option>`).join('')}</select><span class="reg-category"></span></label></div>`;
  card.querySelector('.reg-remove').addEventListener('click',()=>{card.remove();if(!container.children.length)add();update()});card.addEventListener('input',update);card.addEventListener('change',update);const birth=card.querySelector('[name=birth]');birth.addEventListener('blur',()=>{birth.dataset.touched='1';update()});container.append(card);update();}
