@@ -455,7 +455,13 @@ const button=document.getElementById("submit-test");
 const message=document.getElementById("reg-message");
 let busy=false;
 let pricingReady=false;
-const say=(text)=>{message.textContent=text;};
+let successShown=false;
+const say=(text)=>{message.textContent=text;successShown=text==="Registrace byla úspěšně vytvořena.";};
+const clearPreviousSuccess=()=>{if(successShown)say("");};
+const registrationLayout=document.querySelector(".reg-layout");
+registrationLayout.addEventListener("input",clearPreviousSuccess);
+registrationLayout.addEventListener("change",clearPreviousSuccess);
+registrationLayout.addEventListener("click",event=>{if(event.target.closest("#add,.reg-remove"))clearPreviousSuccess();});
 const isValidEmail=(value)=>{const v=value.trim();return v.length<=254&&/^[^\s@]+@[^\s@.]+(?:\.[^\s@.]+)+$/.test(v);};
 function formReady(){
  const people=window.__bpGetTestParticipants();
@@ -513,8 +519,8 @@ button.addEventListener("click",async()=>{
   const result=await registerRunner({participants:participants.map(({first,last,birth,sex,club,race})=>({first,last,birth,sex,club,race})),contactEmail,contactPhone});
   const data=result.data;
   if(!data?.ok)throw new Error("Server nepotvrdil uložení přihlášky.");
-  say("Registrace byla úspěšně vytvořena.");
   window.__bpResetTestParticipants();emailField.value="";phoneField.value="";
+  say("Registrace byla úspěšně vytvořena.");
  }catch(e){
   if(e.details?.registrationClosed){window.__bpSetServerClock(e.details.serverNow);window.__bpCloseRegistration();}
   const code=String(e.code||"");
