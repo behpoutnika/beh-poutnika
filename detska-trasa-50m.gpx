@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<gpx xmlns="http://www.topografix.com/GPX/1/1" version="1.1" creator="https://mapy.com/">
+	<trk>
+		<name>Trasa z 50.572746N, 16.138243E do 50.572323N, 16.138762E</name>
+		<trkseg>
+			<trkpt lat="50.572743" lon="16.138225">
+				<ele>640.500000</ele>
+			</trkpt>
+			<trkpt lat="50.572583" lon="16.138405">
+				<ele>640.000000</ele>
+			</trkpt>
+			<trkpt lat="50.572315" lon="16.138746">
+				<ele>639.700012</ele>
+			</trkpt>
+		</trkseg>
+	</trk>
+</gpx>
+
